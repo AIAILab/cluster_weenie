@@ -1,0 +1,38 @@
+display_information:
+  name: Cluster Weenie
+  description: GPU utilization across the cluster
+features:
+  app_home:
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: Cluster Weenie
+    always_online: true
+  slash_commands:
+    - command: /gpus
+      description: nvidia-smi across all GPU machines
+      usage_hint: "[host]"
+    - command: /bill
+      description: Effective GPU cost this month and in total
+    - command: /activity
+      description: GPU-hours by time of day, last 48 hours
+    - command: /change
+      description: Change which weenie I look like!
+      usage_hint: "[weenie]"
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - chat:write
+      - chat:write.customize
+      - chat:write.public
+      - commands
+      - im:history
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+      - message.im
+  interactivity:
+    is_enabled: true
+  socket_mode_enabled: true

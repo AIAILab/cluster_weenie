@@ -1,0 +1,16 @@
+# Copy to ~/.config/cluster_weenie/config.toml and fill in.
+
+# Optional: public URL of the avatars/ folder, with {} for the file name.
+# Without it, /change still records a choice but replies use the app's own icon.
+avatar_url = "https://raw.githubusercontent.com/<owner>/cluster_weenie/main/avatars/{}"
+
+# Short name (shown in reports, matched by `/gpus <name>`) = hostname to ssh to.
+# The machine the bot runs on is queried directly, without ssh.
+[hosts]
+gpu1 = "gpu-1.example.edu"
+gpu2 = "gpu-2.example.edu"
+
+# USD per GPU-hour for /bill, keyed by the local date it takes effect.
+# Each sample is billed at the latest rate in effect on its day.
+[rates]
+2025-01-01 = 3.00
